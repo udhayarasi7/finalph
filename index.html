@@ -1,0 +1,2076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Physio - Home</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #FF9800;
+            --primary-dark: #F57C00;
+            --secondary: #424242;
+            --background: #f5f5f5;
+            --surface: #FFFFFF;
+            --on-primary: #FFFFFF;
+            --on-secondary: #FFFFFF;
+            --on-background: #333333;
+            --on-surface: #333333;
+            --error: #f44336;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--on-background);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header Styles */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            width: 40px;
+            height: 40px;
+        }
+
+        .logo h1 {
+            font-size: 24px;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .user-info {
+            text-align: right;
+        }
+
+        .user-info h2 {
+            font-size: 18px;
+            color: var(--on-surface);
+            margin-bottom: 5px;
+        }
+
+        .user-info p {
+            font-size: 14px;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Main Content Styles */
+        .welcome-section {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .welcome-section h2 {
+            font-size: 24px;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .welcome-section p {
+            color: var(--on-surface);
+            font-size: 16px;
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .action-card {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .action-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .action-card i {
+            font-size: 24px;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .action-card h3 {
+            font-size: 16px;
+            color: var(--on-surface);
+            margin-bottom: 5px;
+        }
+
+        .todays-exercise {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .todays-exercise h2 {
+            font-size: 20px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .exercise-detail {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .exercise-icon {
+            background: rgba(255, 152, 0, 0.1);
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 20px;
+        }
+
+        .exercise-content {
+            flex: 1;
+        }
+
+        .exercise-content h3 {
+            font-size: 18px;
+            color: var(--on-surface);
+            margin-bottom: 5px;
+        }
+
+        .exercise-content p {
+            color: var(--on-surface);
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .start-now-btn {
+            background: var(--primary);
+            color: var(--on-primary);
+            border: none;
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            width: 100%;
+            font-size: 16px;
+        }
+
+        .start-now-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Navigation Styles */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--surface);
+            display: flex;
+            justify-content: space-around;
+            padding: 15px 0;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .nav-item i {
+            font-size: 20px;
+            color: var(--secondary);
+            margin-bottom: 5px;
+        }
+
+        .nav-item.active i {
+            color: var(--primary);
+        }
+
+        .nav-item span {
+            font-size: 12px;
+            color: var(--secondary);
+        }
+
+        .nav-item.active span {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Exercise Category Page Styles */
+        .page-title {
+            font-size: 24px;
+            text-align: center;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .page-subtitle {
+            text-align: center;
+            color: var(--on-surface);
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 80px;
+        }
+
+        .category-card {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .category-card i {
+            font-size: 36px;
+            margin-bottom: 15px;
+            color: var(--primary);
+            background: rgba(255, 152, 0, 0.1);
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+        }
+
+        .category-card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: var(--on-surface);
+        }
+
+        .category-card p {
+            color: var(--on-surface);
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        /* Exercise Pages Styles */
+        .exercise-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .exercise-item {
+            background: var(--surface);
+            border-radius: 10px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid var(--primary);
+        }
+
+        .exercise-item .exercise-icon {
+            background: rgba(255, 152, 0, 0.1);
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 20px;
+        }
+
+        .exercise-content {
+            flex: 1;
+        }
+
+        .exercise-content h4 {
+            font-size: 18px;
+            margin-bottom: 5px;
+            color: var(--on-surface);
+        }
+
+        .exercise-content p {
+            color: var(--on-surface);
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .exercise-action {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 15px;
+            font-size: 14px;
+            background: var(--primary);
+            color: var(--on-primary);
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-sm {
+            padding: 8px 15px;
+            font-size: 14px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--on-primary);
+        }
+
+        .video-container {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .video-placeholder {
+            background: rgba(0, 0, 0, 0.05);
+            height: 200px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--on-surface);
+            margin-bottom: 20px;
+            opacity: 0.7;
+        }
+
+        .ai-feedback {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid var(--primary);
+        }
+
+        .ai-feedback h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary);
+            margin-bottom: 15px;
+}
+
+        .feedback-content {
+            background: rgba(255, 152, 0, 0.05);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .progress-container {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 5px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 5px;
+            width: 65%;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-card i {
+            font-size: 24px;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .stat-card h3 {
+            font-size: 28px;
+            margin-bottom: 5px;
+            color: var(--on-surface);
+        }
+
+        .stat-card p {
+            color: var(--on-surface);
+            opacity: 0.8;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 20px 0;
+            color: var(--on-surface);
+            opacity: 0.7;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        /* Utility Classes */
+        .hidden {
+            display: none;
+        }
+
+        .back-btn {
+            background: rgba(255, 152, 0, 0.1);
+            color: var(--primary);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 152, 0, 0.2);
+        }
+
+        /* Progress Page Styles */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card-large {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-card-large i {
+            font-size: 32px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .stat-card-large h3 {
+            font-size: 32px;
+            margin-bottom: 5px;
+            color: var(--on-surface);
+        }
+
+        .stat-card-large p {
+            color: var(--on-surface);
+            opacity: 0.8;
+        }
+
+        .progress-chart {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .chart-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            height: 200px;
+            margin-top: 20px;
+            padding: 0 10px;
+        }
+
+        .chart-bar {
+            background: var(--primary);
+            width: 40px;
+            border-radius: 5px 5px 0 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            position: relative;
+        }
+
+        .chart-bar span {
+            position: absolute;
+            bottom: -25px;
+            font-size: 12px;
+            color: var(--on-surface);
+        }
+
+        .achievements {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .achievement-list {
+            margin-top: 20px;
+        }
+
+        .achievement-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .achievement-item:last-child {
+            border-bottom: none;
+        }
+
+        .achievement-icon {
+            background: rgba(255, 152, 0, 0.1);
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 20px;
+        }
+
+        .achievement-content h4 {
+            font-size: 16px;
+            margin-bottom: 5px;
+            color: var(--on-surface);
+        }
+
+        .achievement-content p {
+            color: var(--on-surface);
+            opacity: 0.8;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .achievement-date {
+            font-size: 12px;
+            color: var(--primary);
+        }
+
+        .progress-summary {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .summary-item {
+            margin-bottom: 20px;
+        }
+
+        .summary-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .summary-label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--on-surface);
+        }
+
+        .summary-progress {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .summary-progress-bar {
+            flex: 1;
+            height: 10px;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .summary-progress-fill {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 5px;
+        }
+
+        .summary-percentage {
+            font-weight: 600;
+            color: var(--primary);
+            min-width: 40px;
+        }
+
+        /* Profile Page Styles */
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .profile-avatar {
+            font-size: 64px;
+            color: var(--primary);
+        }
+
+        .profile-info h3 {
+            font-size: 24px;
+            margin-bottom: 5px;
+            color: var(--on-surface);
+        }
+
+        .profile-info p {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .member-since {
+            font-size: 14px;
+            color: var(--on-surface);
+            opacity: 0.7;
+        }
+
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+}
+
+        .profile-stat {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-value {
+            display: block;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--on-surface);
+            opacity: 0.8;
+        }
+
+        .profile-section {
+            margin-bottom: 30px;
+        }
+
+        .info-card, .settings-card {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-top: 15px;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: var(--on-surface);
+        }
+
+        .info-value {
+            color: var(--on-surface);
+            opacity: 0.8;
+        }
+
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .setting-item:last-child {
+            border-bottom: none;
+        }
+
+        .setting-info h4 {
+            font-size: 16px;
+            margin-bottom: 5px;
+            color: var(--on-surface);
+        }
+
+        .setting-info p {
+            font-size: 14px;
+            color: var(--on-surface);
+            opacity: 0.7;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--primary);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        .profile-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .quick-actions {
+                grid-template-columns: 1fr;
+            }
+           
+            .category-grid {
+                grid-template-columns: 1fr;
+            }
+           
+            header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+           
+            .user-info {
+                text-align: center;
+            }
+           
+            .stats, .stats-container {
+                grid-template-columns: 1fr;
+            }
+           
+            .exercise-item {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+           
+            .exercise-action {
+                justify-content: center;
+            }
+           
+            .profile-stats {
+                grid-template-columns: repeat(3, 1fr);
+            }
+           
+            .chart-container {
+                height: 150px;
+            }
+           
+            .chart-bar {
+                width: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Home Page -->
+    <div id="home-page" class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-heartbeat" style="color: var(--primary); font-size: 32px;"></i>
+                <h1>Virtual Physio</h1>
+            </div>
+            <div class="user-info">
+                <h2>Hello, John Doe</h2>
+                <p>Knee Rehabilitation</p>
+            </div>
+        </header>
+
+        <div class="welcome-section">
+            <h2>Welcome Back!</h2>
+            <p>Ready to continue your rehabilitation journey?</p>
+        </div>
+
+        <div class="quick-actions">
+            <div class="action-card" onclick="navigateToCategory()">
+                <i class="fas fa-play-circle"></i>
+                <h3>Start Exercise</h3>
+            </div>
+            <div class="action-card" onclick="navigateToProgress()">
+                <i class="fas fa-chart-line"></i>
+                <h3>View Progress</h3>
+            </div>
+            <div class="action-card" onclick="navigateToProfile()">
+                <i class="fas fa-user"></i>
+                <h3>Profile</h3>
+            </div>
+            <div class="action-card">
+                <i class="fas fa-book"></i>
+                <h3>Exercise Library</h3>
+            </div>
+        </div>
+
+        <div class="todays-exercise">
+            <h2>Today's Exercise</h2>
+            <div class="exercise-detail">
+                <div class="exercise-icon">
+                    <i class="fas fa-running"></i>
+                </div>
+                <div class="exercise-content">
+                    <h3>Knee Flexion</h3>
+                    <p>3 sets of 10 reps</p>
+                </div>
+            </div>
+            <button class="start-now-btn" onclick="navigateToCategory()">Start Now</button>
+        </div>
+
+        <div class="bottom-nav">
+            <a href="#" class="nav-item active" onclick="navigateToHome(event)">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="#" class="nav-item" onclick="navigateToCategory(event)">
+                <i class="fas fa-dumbbell"></i>
+                <span>Exercises</span>
+            </a>
+            <a href="#" class="nav-item" onclick="navigateToProgress(event)">
+                <i class="fas fa-chart-line"></i>
+                <span>Progress</span>
+            </a>
+            <a href="#" class="nav-item" onclick="navigateToProfile(event)">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Exercise Category Page -->
+    <div id="category-page" class="container hidden">
+        <button class="back-btn" onclick="navigateToHome()">
+            <i class="fas fa-arrow-left"></i> Back to Home
+        </button>
+
+        <h2 class="page-title">Select Exercise Category</h2>
+        <p class="page-subtitle">Choose a category to explore exercises</p>
+
+        <div class="category-grid">
+            <div class="category-card" onclick="navigateToCategoryDetail('warmup')">
+                <i class="fas fa-fire"></i>
+                <h3>Warm-up</h3>
+                <p>Prepare your body for exercise</p>
+            </div>
+
+            <div class="category-card" onclick="navigateToCategoryDetail('flexibility')">
+                <i class="fas fa-wind"></i>
+                <h3>Flexibility</h3>
+                <p>Improve mobility and posture</p>
+            </div>
+
+            <div class="category-card" onclick="navigateToCategoryDetail('strength')">
+                <i class="fas fa-dumbbell"></i>
+                <h3>Strength</h3>
+                <p>Build muscle and endurance</p>
+            </div>
+
+            <div class="category-card" onclick="navigateToCategoryDetail('jointrehab')">
+                <i class="fas fa-joint"></i>
+                <h3>Joint Rehab</h3>
+                <p>Focus on specific joint recovery</p>
+            </div>
+        </div>
+
+        <div class="bottom-nav">
+            <a href="#" class="nav-item" onclick="navigateToHome(event)">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="#" class="nav-item active" onclick="navigateToCategory(event)">
+                <i class="fas fa-dumbbell"></i>
+                <span>Exercises</span>
+            </a>
+            <a href="#" class="nav-item" onclick="navigateToProgress(event)">
+                <i class="fas fa-chart-line"></i>
+                <span>Progress</span>
+            </a>
+            <a href="#" class="nav-item" onclick="navigateToProfile(event)">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Warm-up Page -->
+    <div id="warmup-page" class="container hidden">
+        <button class="back-btn" onclick="navigateToCategory()">
+            <i class="fas fa-arrow-left"></i> Back to Categories
+        </button>
+
+        <h2 class="page-title">Warm-up Exercises</h2>
+        <p class="page-subtitle">Prepare your muscles and joints for physical activity</p>
+
+        <div class="exercise-list">
+            <div class="exercise-item">
+                <div class="exercise-icon">
+                    <i class="fas fa-walking"></i>
+                </div>
+                <div class="exercise-content">
+                    <h4>Light Jogging in Place</h4>
+                    <p>2 minutes of gentle jogging to increase heart rate and blood flow</p>
+                </div>
+                <div class="exercise-action">
+                    <button class="btn btn-sm" onclick="startExercise('Light Jogging in Place')">Start Exercise</button>
+                    <button class="btn btn-sm btn-outline" onclick="viewExerciseDetails('Light Jogging in Place')">View Details</button>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="exercise-icon">
+                    <i class="fas fa-undo-alt"></i>
+                </div>
+                <div class="exercise-content">
+                    <h4>Arm Circles</h4>
+                    <p>30 seconds forward and 30 seconds backward to warm up shoulder joints</p>
+                </div>
+                <div class="exercise-action">
+                    <button class="btn btn-sm" onclick="startExercise('Arm Circles')">Start Exercise</button>
+                    <button class="btn btn-sm btn-outline" onclick="viewExerciseDetails('Arm Circles')">View Details</button>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="exercise-icon">
+                    <i class="fas fa-running"></i>
+                </div>
+                <div class="exercise-content">
+                    <h4>Leg Swings</h4>
+                    <p>20 swings per leg to increase hip mobility and flexibility</p>
+                </div>
+                <div class="exercise-action">
+                    <button class="btn btn-sm" onclick="startExercise('Leg Swings')">Start Exercise</button>
+                    <button class="btn btn-sm btn-outline" onclick="viewExerciseDetails('Leg Swings')">View Details</button>
+                </div>
+            </div>
+           
+            <div class="exercise-item">
+                <div class="exercise-icon">
+                    <i class="fas fa-arrows-alt-h"></i>
+                </div>
+                <div class="exercise-content">
+                    <h4>Torso Twists</h4>
+                    <p>Gentle rotations to warm up the core and improve spinal mobility</p>
+                </div>
+                <div class="exercise-action">
+                    <button class="btn btn-sm" onclick="startExercise('Torso Twists')">Start Exercise</button>
+                    <button class="btn btn-sm btn-outline" onclick="viewExerciseDetails('Torso Twists')">View Details</button>
+                </div>
+            </div>
+           
+            <div class="exercise-item">
+                <div class="exercise-icon">
+                    <i class="fas fa-arrow-up"></i>
+                </div>
+                <div class="exercise-content">
+                    <h4>Heel Raises</h4>
+                    <p>20 repetitions to activate calf muscles and improve ankle mobility</p>
+                </div>
+                <div class="exercise-action">
+                    <button class="btn btn-sm" onclick="startExercise('Heel Raises')">Start Exercise</button>
+                    <button class="btn btn-sm btn-outline" onclick="viewExerciseDetails('Heel Raises')">View Details</button>
+                </div>
+            </div>
+           
+            <div class="exercise-item">
+                <div class="exercise-icon">
+                    <i class="fas fa-hands"></i>
+                </div>
+                <div class="exercise-content">
+                    <h4>Neck Tilts</h4>
+                    <p>Gentle movements to release tension in the neck and shoulders</p>
+                </div>
+                <div class="exercise-action">
+                    <button class="btn btn-sm" onclick="startExercise('Neck Tilts')">Start Exercise</button>
+                    <button class="btn btn-sm btn-outline" onclick="viewExerciseDetails('Neck Tilts')">View Details</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="video-container">
+            <h3><i class="fas fa-video"></i> Demonstration Video</h3>
+            <div class="video-placeholder">
+                <i class="fas fa-play-circle" style="font-size: 48px; margin-right: 10px;"></i>
+                Warm-up exercise demonstration
+            </div>
+            <p>Watch proper form and technique for warm-up exercises</p>
+        </div>
+
+        <div class="ai-feedback">
+            <h3><i class="fas fa-robot"></i> AI Feedback</h3>
+            <p>Our AI system analyzes your form and provides real-time feedback</p>
+            <div class="feedback-content">
+                <p><i class="fas fa-lightbulb" style="color: var(--primary);"></i> Tip: Focus on controlled movements during warm-ups rather than speed to prevent injury</p>
+            </div>
+        </div>
+
+        <div class="progress-container">
+            <h3><i class="fas fa-chart-line"></i> Your Warm-up Progress</h3>
+            <p>Track your consistency with warm-up routines</p>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 80%"></div>
+            </div>
+            <p>You've completed 80% of the recommended warm-up sessions</p>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <i class="fas fa-fire"></i>
+                <h3>28</h3>
+                <p>Warm-ups Completed</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-clock"></i>
+                <h3>92%</h3>
+                <p>Consistency Rate</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-heart"></i>
+                <h3>35%</h3>
+                <p>Better Recovery</p>
+            </div>
+        </div>
+
+        <div class="bottom-nav">
+            <a href="#" class="nav-item" onclick="navigateToHome(event)">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="#" class="nav-item active" onclick="navigateToCategory(event)">
+                <i class="fas fa-dumbbell"></i>
+                <span>Exercises</span>
+            </a>
+            <a href="#" class="nav-item" onclick="navigateToProgress(event)">
+                <i class="fas fa-chart-line"></i>
+                <span>Progress</span>
+            </a>
+            <a href="#" class="nav-item" onclick="navigateToProfile(event)">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Flexibility Page -->
+    <div id="flexibility-page" class="container hidden">
+        <button class="back-btn" onclick="navigateToCategory()">
+            <i class="fas fa-arrow-left"></i> Back to Categories
+        </button>
+
+        <h2 class="page-title">Flexibility Exercises</h2>
+        <p class="page-subtitle">Improve your range of motion and reduce muscle stiffness</p>
+
+        <div class="exercise-list">
+            <div class="exercise-item">
+                <div class="exercise-icon">
+                    <i class="fas fa-arrows-alt-v"></i>
+                </div>
+                <div class="exercise-content">
+                    <h4>Hamstring Stretch</h4>
+                    <p>Hold for 30 seconds on each leg to improve flexibility in the back of your thighs</p>
+                </div>
+                <div class="exercise-action">
+                    <button class="btn btn-sm" onclick="startExercise('Hamstring Stretch')">Start Exercise</button>
+                    <button class="btn btn-sm btn-outline" onclick="viewExerciseDetails('Hamstring Stretch')">View Details</button>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="exercise-icon">
+                    <i class="fas fa-archway"></i>
+                </div>
+                <div class="exercise-content">
+                    <h4>Quad Stretch</h4>
+                    <p>Hold for 30 seconds on each leg to stretch the front of your thighs</p>
+                </div>
+                <div class="exercise-action">
+                    <button class="btn btn-sm" onclick="startExercise('Quad Stretch')">Start Exercise</button>
+                    <button class="btn btn-sm btn-outline" onclick="viewExerciseDetails('Quad Stretch')">View Details</button>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="exercise-icon">
+                    <i class="fas fa-people-arrows"></i>
+                </div>
+                <div class="exercise-content">
+                    <h4>Shoulder Stretch</h4>
+                    <p>Hold for 30 seconds on each arm to improve shoulder mobility</p>
+                </div>
+                <div class="exercise-action">
+                    <button class="btn btn-sm" onclick="startExercise('Shoulder Stretch')">Start Exercise</button>
+                    <button class="btn btn-sm btn-outline" onclick="viewExerciseDetails('Shoulder Stretch')">View Details</button>
+                </div>
+            </div>
+           
+            <div class="exercise-item">
+                <div class="exercise-icon">
+                    <i class="fas fa-circle"></i>
+                </div>
+                <div class="exercise-content">
+                    <h4>Hip Circles</h4>
+                    <p>10 circles in each direction to improve hip mobility and flexibility</p>
+                </div>
+                <div class="exercise-action">
+                    <button class="btn btn-sm" onclick="startExercise('Hip Circles')">Start Exercise</button>
+                    <button class="btn btn-sm btn-outline" onclick="viewExerciseDetails('Hip Circles')">View Details</button>
+                </div>
+            </div>
+           
+            <div class="exercise-item">
+                <div class="exercise-icon">
+                    <i class="fas fa-cat"></i>
+                </div>
+                <div class="exercise-content">
+                    <h4>Cat-Cow Stretch</h4>
+                    <p>10 repetitions to improve spinal flexibility and mobility</p>
+                </div>
+                <div class="exercise-action">
+                    <button class="btn btn-sm" onclick="startExercise('Cat-Cow Stretch')">Start Exercise</button>
+                    <button class="btn btn-sm btn-outline" onclick="viewExerciseDetails('Cat-Cow Stretch')">View Details</button>
+                </div>
+            </div>
+           
+            <div class="exercise-item">
+                <div class="exercise-icon">
+                    <i class="fas fa-child"></i>
+                </div>
+                <div class="exercise-content">
+                    <h4>Child's Pose</h4>
+                    <p>Hold for 1 minute to stretch your back, hips, and shoulders</p>
+                </div>
+                <div class="exercise-action">
+                    <button class="btn btn-sm" onclick="startExercise('Child\'s Pose')">Start Exercise</button>
+                    <button class="btn btn-sm btn-outline" onclick="viewExerciseDetails('Child\'s Pose')">View Details</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="video-container">
+            <h3><i class="fas fa-video"></i> Demonstration Video</h3>
+            <div class="video-placeholder">
+                <i class="fas fa-play-circle" style="font-size: 48px; margin-right: 10px;"></i>
+                Flexibility exercise demonstration
+            </div>
+            <p>Watch proper form and technique for flexibility exercises</p>
+        </div>
+
+        <div class="ai-feedback">
+            <h3><i class="fas fa-robot"></i> AI Feedback</h3>
+            <p>Our AI system analyzes your form and provides real-time feedback</p>
+            <div class="feedback-content">
+                <p><i class="fas fa-lightbulb" style="color: var(--primary);"></i> Tip: Breathe deeply during stretches and never push to the point of pain</p>
+            </div>
+        </div>
+
+        <div class="progress-container">
+            <h3><i class="fas fa-chart-line"></i> Your Flexibility Progress</h3>
+            <p>Track your improvements in range of motion</p>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 60%"></div>
+            </div>
+            <p>You've completed 60% of the flexibility program</p>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <i class="fas fa-wind"></i>
+                <h3>22</h3>
+                <p>Stretches Mastered</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-tachometer-alt"></i>
+                <h3>45%</h3>
+                <p>Improved Flexibility</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-calendar-check"></i>
+                <h3>18</h3>
+                <p>Sessions Completed</p>
+            </div>
+        </div>
+
+        <div class="bottom-nav">
+            <a href="#" class="nav-item" onclick="navigateToHome(event)">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="#" class="nav-item active" onclick="navigateToCategory(event)">
+                <i class="fas fa-dumbbell"></i>
+                <span>Exercises</span>
+            </a>
+            <a href="#" class="nav-item" onclick="navigateToProgress(event)">
+                <i class="fas fa-chart-line"></i>
+                <span>Progress</span>
+            </a>
+            <a href="#" class="nav-item" onclick="navigateToProfile(event)">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Joint Rehab Page -->
+    <div id="jointrehab-page" class="container hidden">
+        <button class="back-btn" onclick="navigateToCategory()">
+            <i class="fas fa-arrow-left"></i> Back to Categories
+        </button>
+
+        <h2 class="page-title">Joint Rehabilitation</h2>
+        <p class="page-subtitle">Gentle exercises to restore mobility and strength to your joints</p>
+
+        <div class="exercise-list">
+            <div class="exercise-item">
+                <div class="exercise-icon">
+                    <i class="fas fa-knee"></i>
+                </div>
+                <div class="exercise-content">
+                    <h4>Knee Flexion and Extension</h4>
+                    <p>Improve knee joint mobility and reduce stiffness with controlled movements</p>
+                </div>
+                <div class="exercise-action">
+                    <button class="btn btn-sm" onclick="startExercise('Knee Flexion and Extension')">Start Exercise</button>
+                    <button class="btn btn-sm btn-outline" onclick="viewExerciseDetails('Knee Flexion and Extension')">View Details</button>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="exercise-icon">
+                    <i class="fas fa-hands"></i>
+                </div>
+                <div class="exercise-content">
+                    <h4>Wrist Circles</h4>
+                    <p>Increase flexibility and reduce pain in wrist joints through circular motions</p>
+                </div>
+                <div class="exercise-action">
+                    <button class="btn btn-sm" onclick="startExercise('Wrist Circles')">Start Exercise</button>
+                    <button class="btn btn-sm btn-outline" onclick="viewExerciseDetails('Wrist Circles')">View Details</button>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="exercise-icon">
+                    <i class="fas fa-running"></i>
+                </div>
+                <div class="exercise-content">
+                    <h4>Ankle Alphabet</h4>
+                    <p>Improve ankle mobility by tracing letters with your foot</p>
+                </div>
+                <div class="exercise-action">
+                    <button class="btn btn-sm" onclick="startExercise('Ankle Alphabet')">Start Exercise</button>
+                    <button class="btn btn-sm btn-outline" onclick="viewExerciseDetails('Ankle Alphabet')">View Details</button>
+                </div>
+            </div>
+           
+            <div class="exercise-item">
+                <div class="exercise-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="exercise-content">
+                    <h4>Shoulder Pendulum</h4>
+                    <p>Gentle swinging motion to improve shoulder mobility without strain</p>
+                </div>
+                <div class="exercise-action">
+                    <button class="btn btn-sm" onclick="startExercise('Shoulder Pendulum')">Start Exercise</button>
+                    <button class="btn btn-sm btn-outline" onclick="viewExerciseDetails('Shoulder Pendulum')">View Details</button>
+                </div>
+            </div>
+           
+            <div class="exercise-item">
+                <div class="exercise-icon">
+                    <i class="fas fa-undo-alt"></i>
+                </div>
+                <div class="exercise-content">
+                    <h4>Hip Rotations</h4>
+                    <p>Increase hip joint flexibility and reduce lower back discomfort</p>
+                </div>
+                <div class="exercise-action">
+                    <button class="btn btn-sm" onclick="startExercise('Hip Rotations')">Start Exercise</button>
+                    <button class="btn btn-sm btn-outline" onclick="viewExerciseDetails('Hip Rotations')">View Details</button>
+                </div>
+            </div>
+           
+            <div class="exercise-item">
+                <div class="exercise-icon">
+                    <i class="fas fa-hand-paper"></i>
+                </div>
+                <div class="exercise-content">
+                    <h4>Finger Extensions</h4>
+                    <p>Combat stiffness and improve dexterity in finger joints</p>
+                </div>
+                <div class="exercise-action">
+                    <button class="btn btn-sm" onclick="startExercise('Finger Extensions')">Start Exercise</button>
+                    <button class="btn btn-sm btn-outline" onclick="viewExerciseDetails('Finger Extensions')">View Details</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="video-container">
+            <h3><i class="fas fa-video"></i> Demonstration Video</h3>
+            <div class="video-placeholder">
+                <i class="fas fa-play-circle" style="font-size: 48px; margin-right: 10px;"></i>
+                Joint rehabilitation exercise demonstration
+            </div>
+            <p>Watch proper form and technique for joint rehabilitation exercises</p>
+        </div>
+
+        <div class="ai-feedback">
+            <h3><i class="fas fa-robot"></i> AI Feedback</h3>
+            <p>Our AI system analyzes your form and provides real-time feedback</p>
+            <div class="feedback-content">
+                <p><i class="fas fa-lightbulb" style="color: var(--primary);"></i> Tip: Move slowly and deliberately during joint exercises to avoid strain and maximize effectiveness</p>
+            </div>
+        </div>
+
+        <div class="progress-container">
+            <h3><i class="fas fa-chart-line"></i> Your Rehabilitation Progress</h3>
+            <p>Track your improvements in joint mobility and comfort</p>
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+            <p>You've completed 65% of the joint rehabilitation program</p>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <i class="fas fa-joint"></i>
+                <h3>18</h3>
+                <p>Joint Exercises Mastered</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-calendar-check"></i>
+                <h3>22</h3>
+                <p>Rehab Sessions Completed</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-tachometer-alt"></i>
+                <h3>40%</h3>
+                <p>Pain Reduction</p>
+            </div>
+        </div>
+
+        <div class="bottom-nav">
+            <a href="#" class="nav-item" onclick="navigateToHome(event)">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="#" class="nav-item active" onclick="navigateToCategory(event)">
+                <i class="fas fa-dumbbell"></i>
+                <span>Exercises</span>
+            </a>
+            <a href="#" class="nav-item" onclick="navigateToProgress(event)">
+                <i class="fas fa-chart-line"></i>
+                <span>Progress</span>
+            </a>
+            <a href="#" class="nav-item" onclick="navigateToProfile(event)">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Strength Training Page -->
+    <div id="strength-page" class="container hidden">
+        <button class="back-btn" onclick="navigateToCategory()">
+            <i class="fas fa-arrow-left"></i> Back to Categories
+        </button>
+
+        <h2 class="page-title">Strength Training</h2>
+        <p class="page-subtitle">Build muscle and increase your strength with these targeted exercises</p>
+
+        <div class="exercise-list">
+            <div class="exercise-item">
+                <div class="exercise-icon">
+                    <i class="fas fa-dumbbell"></i>
+                </div>
+                <div class="exercise-content">
+                    <h4>Push-Ups</h4>
+                    <p>Strengthen your chest, shoulders, and triceps with this fundamental bodyweight exercise</p>
+                </div>
+                <div class="exercise-action">
+                    <button class="btn btn-sm" onclick="startExercise('Push-Ups')">Start Exercise</button>
+                    <button class="btn btn-sm btn-outline" onclick="viewExerciseDetails('Push-Ups')">View Details</button>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="exercise-icon">
+                    <i class="fas fa-weight-hanging"></i>
+                </div>
+                <div class="exercise-content">
+                    <h4>Squats</h4>
+                    <p>Build lower body strength by targeting your glutes, quads, and hamstrings</p>
+                </div>
+                <div class="exercise-action">
+                    <button class="btn btn-sm" onclick="startExercise('Squats')">Start Exercise</button>
+                    <button class="btn btn-sm btn-outline" onclick="viewExerciseDetails('Squats')">View Details</button>
+                </div>
+            </div>
+
+            <div class="exercise-item">
+                <div class="exercise-icon">
+                    <i class="fas fa-fire"></i>
+                </div>
+                <div class="exercise-content">
+                    <h4>Plank</h4>
+                    <p>Develop core strength and stability with this isometric exercise</p>
+                </div>
+                <div class="exercise-action">
+                    <button class="btn btn-sm" onclick="startExercise('Plank')">Start Exercise</button>
+                    <button class="btn btn-sm btn-outline" onclick="viewExerciseDetails('Plank')">View Details</button>
+                </div>
+            </div>
+           
+            <div class="exercise-item">
+                <div class="exercise-icon">
+                    <i class="fas fa-hands"></i>
+                </div>
+                <div class="exercise-content">
+                    <h4>Dumbbell Rows</h4>
+                    <p>Strengthen your back muscles and improve posture with this pulling exercise</p>
+                </div>
+                <div class="exercise-action">
+                    <button class="btn btn-sm" onclick="startExercise('Dumbbell Rows')">Start Exercise</button>
+                    <button class="btn btn-sm btn-outline" onclick="viewExerciseDetails('Dumbbell Rows')">View Details</button>
+                </div>
+            </div>
+           
+            <div class="exercise-item">
+                <div class="exercise-icon">
+                    <i class="fas fa-walking"></i>
+                </div>
+                <div class="exercise-content">
+                    <h4>Lunges</h4>
+                    <p>Target your legs and glutes while improving balance and coordination</p>
+                </div>
+                <div class="exercise-action">
+                    <button class="btn btn-sm" onclick="startExercise('Lunges')">Start Exercise</button>
+                    <button class="btn btn-sm btn-outline" onclick="viewExerciseDetails('Lunges')">View Details</button>
+                </div>
+            </div>
+           
+            <div class="exercise-item">
+                <div class="exercise-icon">
+                    <i class="fas fa-hands-helping"></i>
+                </div>
+                <div class="exercise-content">
+                    <h4>Shoulder Press</h4>
+                    <p>Build strong shoulders and upper body strength with this pressing movement</p>
+                </div>
+                <div class="exercise-action">
+                    <button class="btn btn-sm" onclick="startExercise('Shoulder Press')">Start Exercise</button>
+                    <button class="btn btn-sm btn-outline" onclick="viewExerciseDetails('Shoulder Press')">View Details</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="video-container">
+            <h3><i class="fas fa-video"></i> Demonstration Video</h3>
+            <div class="video-placeholder">
+                <i class="fas fa-play-circle" style="font-size: 48px; margin-right: 10px;"></i>
+                Strength exercise demonstration video
+            </div>
+            <p>Watch proper form and technique for strength training exercises</p>
+        </div>
+
+        <div class="ai-feedback">
+            <h3><i class="fas fa-robot"></i> AI Feedback</h3>
+            <p>Our AI system analyzes your form and provides real-time feedback</p>
+            <div class="feedback-content">
+                <p><i class="fas fa-lightbulb" style="color: var(--primary);"></i> Tip: Keep your back straight during squats to avoid injury and maximize effectiveness</p>
+            </div>
+        </div>
+
+        <div class="progress-container">
+            <h3><i class="fas fa-chart-line"></i> Your Strength Progress</h3>
+            <p>Track your improvements over time</p>
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+            <p>You've completed 75% of the strength program</p>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <i class="fas fa-dumbbell"></i>
+                <h3>24</h3>
+                <p>Exercises Mastered</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-calendar-check"></i>
+                <h3>16</h3>
+                <p>Sessions Completed</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-trophy"></i>
+                <h3>85%</h3>
+                <p>Success Rate</p>
+            </div>
+        </div>
+
+        <div class="bottom-nav">
+            <a href="#" class="nav-item" onclick="navigateToHome(event)">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="#" class="nav-item active" onclick="navigateToCategory(event)">
+                <i class="fas fa-dumbbell"></i>
+                <span>Exercises</span>
+            </a>
+            <a href="#" class="nav-item" onclick="navigateToProgress(event)">
+                <i class="fas fa-chart-line"></i>
+                <span>Progress</span>
+            </a>
+            <a href="#" class="nav-item" onclick="navigateToProfile(event)">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Progress Page -->
+    <div id="progress-page" class="container hidden">
+        <button class="back-btn" onclick="navigateToHome()">
+            <i class="fas fa-arrow-left"></i> Back to Home
+        </button>
+
+        <h2 class="page-title">Your Progress</h2>
+        <p class="page-subtitle">Track your rehabilitation journey and achievements</p>
+
+        <div class="stats-container">
+            <div class="stat-card-large">
+                <i class="fas fa-calendar-check"></i>
+                <h3>28</h3>
+                <p>Total Sessions Completed</p>
+            </div>
+           
+            <div class="stat-card-large">
+                <i class="fas fa-fire"></i>
+                <h3>92%</h3>
+                <p>Consistency Rate</p>
+            </div>
+           
+            <div class="stat-card-large">
+                <i class="fas fa-trophy"></i>
+                <h3>15</h3>
+                <p>Exercises Mastered</p>
+            </div>
+        </div>
+
+        <div class="progress-chart">
+            <h3><i class="fas fa-chart-line"></i> Weekly Progress</h3>
+            <div class="chart-container">
+                <div class="chart-bar" style="height: 30%"><span>Mon</span></div>
+                <div class="chart-bar" style="height: 60%"><span>Tue</span></div>
+                <div class="chart-bar" style="height: 45%"><span>Wed</span></div>
+                <div class="chart-bar" style="height: 80%"><span>Thu</span></div>
+                <div class="chart-bar" style="height: 75%"><span>Fri</span></div>
+                <div class="chart-bar" style="height: 90%"><span>Sat</span></div>
+                <div class="chart-bar" style="height: 65%"><span>Sun</span></div>
+            </div>
+        </div>
+
+        <div class="achievements">
+            <h3><i class="fas fa-award"></i> Recent Achievements</h3>
+            <div class="achievement-list">
+                <div class="achievement-item">
+                    <div class="achievement-icon">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <div class="achievement-content">
+                        <h4>Strength Master</h4>
+                        <p>Completed all strength exercises for this week</p>
+                        <span class="achievement-date">2 days ago</span>
+                    </div>
+                </div>
+               
+                <div class="achievement-item">
+                    <div class="achievement-icon">
+                        <i class="fas fa-wind"></i>
+                    </div>
+                    <div class="achievement-content">
+                        <h4>Flexibility Guru</h4>
+                        <p>Improved your flexibility score by 25%</p>
+                        <span class="achievement-date">5 days ago</span>
+                    </div>
+                </div>
+               
+                <div class="achievement-item">
+                    <div class="achievement-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div class="achievement-content">
+                        <h4>Consistency King</h4>
+                        <p>7 days in a row of completed exercises</p>
+                        <span class="achievement-date">1 week ago</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="progress-summary">
+            <h3><i class="fas fa-clipboard-list"></i> Progress Summary</h3>
+            <div class="summary-item">
+                <span class="summary-label">Knee Mobility Improvement</span>
+                <div class="summary-progress">
+                    <div class="summary-progress-bar">
+                        <div class="summary-progress-fill" style="width: 65%"></div>
+                    </div>
+                    <span class="summary-percentage">65%</span>
+                </div>
+            </div>
+           
+            <div class="summary-item">
+                <span class="summary-label">Pain Reduction</span>
+                <div class="summary-progress">
+                    <div class="summary-progress-bar">
+                        <div class="summary-progress-fill" style="width: 40%"></div>
+                    </div>
+                    <span class="summary-percentage">40%</span>
+                </div>
+            </div>
+           
+            <div class="summary-item">
+                <span class="summary-label">Strength Gain</span>
+                <div class="summary-progress">
+                    <div class="summary-progress-bar">
+                        <div class="summary-progress-fill" style="width: 75%"></div>
+                    </div>
+                    <span class="summary-percentage">75%</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-nav">
+            <a href="#" class="nav-item" onclick="navigateToHome(event)">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="#" class="nav-item" onclick="navigateToCategory(event)">
+                <i class="fas fa-dumbbell"></i>
+                <span>Exercises</span>
+            </a>
+            <a href="#" class="nav-item active" onclick="navigateToProgress(event)">
+                <i class="fas fa-chart-line"></i>
+                <span>Progress</span>
+            </a>
+            <a href="#" class="nav-item" onclick="navigateToProfile(event)">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Profile Page -->
+    <div id="profile-page" class="container hidden">
+        <button class="back-btn" onclick="navigateToHome()">
+            <i class="fas fa-arrow-left"></i> Back to Home
+        </button>
+
+        <h2 class="page-title">Your Profile</h2>
+        <p class="page-subtitle">Manage your account and preferences</p>
+
+        <div class="profile-header">
+            <div class="profile-avatar">
+                <i class="fas fa-user-circle"></i>
+            </div>
+            <div class="profile-info">
+                <h3>John Doe</h3>
+                <p>Knee Rehabilitation Program</p>
+                <span class="member-since">Member since January 2023</span>
+            </div>
+        </div>
+
+        <div class="profile-stats">
+            <div class="profile-stat">
+                <span class="stat-value">28</span>
+                <span class="stat-label">Sessions</span>
+            </div>
+            <div class="profile-stat">
+                <span class="stat-value">92%</span>
+                <span class="stat-label">Consistency</span>
+            </div>
+            <div class="profile-stat">
+                <span class="stat-value">15</span>
+                <span class="stat-label">Exercises</span>
+            </div>
+        </div>
+
+        <div class="profile-section">
+            <h3><i class="fas fa-user"></i> Personal Information</h3>
+            <div class="info-card">
+                <div class="info-item">
+                    <span class="info-label">Full Name</span>
+                    <span class="info-value">John Doe</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Email</span>
+                    <span class="info-value">john.doe@example.com</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Phone</span>
+                    <span class="info-value">+1 (555) 123-4567</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Date of Birth</span>
+                    <span class="info-value">January 15, 1985</span>
+                </div>
+                <button class="btn btn-outline">Edit Information</button>
+            </div>
+        </div>
+
+        <div class="profile-section">
+            <h3><i class="fas fa-heart"></i> Health Information</h3>
+            <div class="info-card">
+                <div class="info-item">
+                    <span class="info-label">Rehabilitation Program</span>
+                    <span class="info-value">Knee Rehabilitation</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Started On</span>
+                    <span class="info-value">January 10, 2023</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Therapist</span>
+                    <span class="info-value">Dr. Sarah Johnson</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Next Appointment</span>
+                    <span class="info-value">March 15, 2023</span>
+                </div>
+                <button class="btn btn-outline">View Full Health Record</button>
+            </div>
+        </div>
+
+        <div class="profile-section">
+            <h3><i class="fas fa-cog"></i> App Settings</h3>
+            <div class="settings-card">
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <h4>Notifications</h4>
+                        <p>Exercise reminders and progress updates</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+               
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <h4>AI Form Feedback</h4>
+                        <p>Get real-time feedback on your exercise form</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+               
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <h4>Dark Mode</h4>
+                        <p>Use dark theme in the application</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+               
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <h4>Voice Guidance</h4>
+                        <p>Audio instructions during exercises</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-actions">
+            <button class="btn">Contact Therapist</button>
+            <button class="btn btn-outline">Download Progress Report</button>
+            <button class="btn btn-outline" style="color: var(--error);">Log Out</button>
+        </div>
+
+        <div class="bottom-nav">
+            <a href="#" class="nav-item" onclick="navigateToHome(event)">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="#" class="nav-item" onclick="navigateToCategory(event)">
+                <i class="fas fa-dumbbell"></i>
+                <span>Exercises</span>
+            </a>
+            <a href="#" class="nav-item" onclick="navigateToProgress(event)">
+                <i class="fas fa-chart-line"></i>
+                <span>Progress</span>
+            </a>
+            <a href="#" class="nav-item active" onclick="navigateToProfile(event)">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Navigation functions
+        function navigateToCategory(e) {
+            if (e) e.preventDefault();
+            hideAllPages();
+            document.getElementById('category-page').classList.remove('hidden');
+            updateNavActiveState('exercises');
+        }
+
+        function navigateToHome(e) {
+            if (e) e.preventDefault();
+            hideAllPages();
+            document.getElementById('home-page').classList.remove('hidden');
+            updateNavActiveState('home');
+        }
+
+        function navigateToProgress(e) {
+            if (e) e.preventDefault();
+            hideAllPages();
+            document.getElementById('progress-page').classList.remove('hidden');
+            updateNavActiveState('progress');
+        }
+
+        function navigateToProfile(e) {
+            if (e) e.preventDefault();
+            hideAllPages();
+            document.getElementById('profile-page').classList.remove('hidden');
+            updateNavActiveState('profile');
+        }
+
+        function navigateToCategoryDetail(category) {
+            hideAllPages();
+           
+            if (category === 'warmup') {
+                document.getElementById('warmup-page').classList.remove('hidden');
+            } else if (category === 'flexibility') {
+                document.getElementById('flexibility-page').classList.remove('hidden');
+            } else if (category === 'strength') {
+                document.getElementById('strength-page').classList.remove('hidden');
+            } else if (category === 'jointrehab') {
+                document.getElementById('jointrehab-page').classList.remove('hidden');
+            } else {
+                // For other categories, show a placeholder message
+                alert(`The ${category} category page is under development`);
+                navigateToCategory();
+            }
+           
+            updateNavActiveState('exercises');
+        }
+
+        function hideAllPages() {
+            const pages = document.querySelectorAll('.container');
+            pages.forEach(page => {
+                page.classList.add('hidden');
+            });
+        }
+
+        function updateNavActiveState(activeItem) {
+            // Remove active class from all nav items
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => {
+                item.classList.remove('active');
+            });
+           
+            // Add active class to the appropriate nav item
+            if (activeItem === 'home') {
+                document.querySelectorAll('.nav-item')[0].classList.add('active');
+            } else if (activeItem === 'exercises') {
+                document.querySelectorAll('.nav-item')[1].classList.add('active');
+            } else if (activeItem === 'progress') {
+                document.querySelectorAll('.nav-item')[2].classList.add('active');
+            } else if (activeItem === 'profile') {
+                document.querySelectorAll('.nav-item')[3].classList.add('active');
+            }
+        }
+
+        // Exercise functions
+        function startExercise(exerciseName) {
+            alert(`Starting ${exerciseName} exercise! In a real application, this would launch the exercise with timer and guidance.`);
+           
+            // In a real app, this would:
+            // 1. Show exercise instructions
+            // 2. Start a timer
+            // 3. Potentially use device camera for form analysis
+            // 4. Track progress
+        }
+
+        function viewExerciseDetails(exerciseName) {
+            alert(`Showing detailed instructions for ${exerciseName}. In a real application, this would show proper form, precautions, and modifications.`);
+           
+            // In a real app, this would:
+            // 1. Show detailed exercise instructions
+            // 2. Display proper form images/videos
+            // 3. Show common mistakes to avoid
+            // 4. Provide modification options
+        }
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set up bottom navigation active states
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.addEventListener('click', function(e) {
+                    // The navigation is handled by the onclick functions
+                    // This is just for visual feedback
+                });
+            });
+           
+            // Make sure home page is visible on load
+            navigateToHome();
+        });
+    </script>
+</body>
+</html>
